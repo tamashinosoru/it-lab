@@ -1,6 +1,6 @@
 <?php
 // Help desk side of onboarding and offboarding, using GLPI's REST API.
-// Runs inside the glpi container: the API accepts calls from localhost.
+// Runs inside the fiem container: the API accepts calls from localhost.
 const API = 'http://127.0.0.1/apirest.php';
 const SELF_SERVICE = 1;     // GLPI's built-in profile for ordinary employees
 
@@ -47,7 +47,7 @@ function ticket(string $title, string $text, int $userId, array $auth): void
 }
 
 [, $action, $username] = $argv;
-$login = base64_encode('glpi:' . getenv('ADMIN_PASSWORD'));
+$login = base64_encode('fiem:' . getenv('ADMIN_PASSWORD'));
 $session = call('GET', '/initSession', ["Authorization: Basic $login"]);
 $auth = ["Session-Token: {$session['session_token']}"];
 $user = findUser($username, $auth);

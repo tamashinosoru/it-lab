@@ -16,5 +16,5 @@ echo "Onboarding $first $last ($user, $dept)"
 dc user create "$user" "$password" --given-name="$first" --surname="$last" --must-change-at-next-login
 dc group show "$dept" >/dev/null 2>&1 || dc group add "$dept"
 dc group addmembers "$dept" "$user"
-docker compose exec -T -e NEW_PASSWORD="$password" glpi php /lab/api.php onboard "$user" "$first" "$last" "$dept"
+docker compose exec -T -e NEW_PASSWORD="$password" fiem php /lab/api.php onboard "$user" "$first" "$last" "$dept"
 echo "Done. Temporary password (give it to the employee once): $password"

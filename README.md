@@ -5,7 +5,7 @@ Status: stage 3 of 4 (domain controller, help desk, monitoring, onboarding and o
 ## Run it
 1. On GitHub: Code > Codespaces > Create codespace.
 2. In the terminal: `bash test.sh`
-3. Open the **Ports** tab: 8080 is the help desk (user `glpi`), 3001 is monitoring (user `admin`). Keep both ports private.
+3. Open the **Ports** tab: 8080 is the help desk (user `fiem`), 3001 is monitoring (user `admin`). Keep both ports private.
 4. When finished: `docker compose down`, then stop the codespace.
 
 Both use the lab admin password from `compose.yaml`. The passwords here are throwaway lab values. Do not reuse them anywhere.

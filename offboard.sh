@@ -5,7 +5,7 @@
 set -euo pipefail
 if [ $# -ne 1 ]; then echo "Usage: bash offboard.sh USERNAME"; exit 1; fi
 user=$1
-case ${user,,} in administrator|admin|glpi|krbtgt|guest) echo "Refusing to offboard a system account"; exit 1 ;; esac
+case ${user,,} in administrator|admin|fiem|glpi|krbtgt|guest) echo "Refusing to offboard a system account"; exit 1 ;; esac
 dc() { docker compose exec -T dc samba-tool "$@"; }
 
 echo "Offboarding $user"
@@ -15,5 +15,5 @@ for group in IT Sales HR Finance; do
     dc group removemembers "$group" "$user"
   fi
 done
-docker compose exec -T glpi php /lab/api.php offboard "$user"
+docker compose exec -T fiem php /lab/api.php offboard "$user"
 echo "Done."
