@@ -30,9 +30,27 @@ hash=$(docker compose exec -T glpi php -r 'echo password_hash($argv[1], PASSWORD
 sql <<SQL
 UPDATE glpi_users SET password='$hash' WHERE name='glpi';
 UPDATE glpi_users SET is_active=0 WHERE name IN ('tech','normal','post-only');
+UPDATE glpi_configs SET value='1' WHERE context='core' AND name IN ('enable_api','enable_api_login_credentials');
 SQL
 
 echo "6. Monitoring sees the help desk and the domain controller"
 docker compose exec -T kuma node /lab/setup.js
+
+echo "7. Onboarding creates working accounts"
+helpdesk() { docker compose exec -T glpi php /lab/api.php status "$1"; }
+login() { docker compose exec -T dc smbclient //localhost/netlogon -U "$1%$2" -c ls 2>&1; }
+out=$(bash onboard.sh asmith Alice Smith Sales)
+echo "$out"
+temp=${out##*: }
+docker compose exec -T dc samba-tool group listmembers Sales | grep -qx asmith
+[ "$(helpdesk asmith)" = "active" ]
+# The right temporary password is accepted, but must be changed first
+grep -q NT_STATUS_PASSWORD_MUST_CHANGE <<<"$(login asmith "$temp" || true)"
+
+echo "8. Offboarding shuts the accounts off"
+bash offboard.sh asmith
+grep -q NT_STATUS_ACCOUNT_DISABLED <<<"$(login asmith "$temp" || true)"
+[ "$(helpdesk asmith)" = "disabled" ]
+if docker compose exec -T dc samba-tool group listmembers Sales | grep -qx asmith; then echo "Still in Sales"; exit 1; fi
 
 echo "ALL CHECKS PASSED"

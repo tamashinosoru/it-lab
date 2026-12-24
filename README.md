@@ -1,6 +1,6 @@
 # IT Lab: a small company network that runs on demand
 
-Status: stage 2 of 4 (domain controller, help desk, monitoring).
+Status: stage 3 of 4 (domain controller, help desk, monitoring, onboarding and offboarding).
 
 ## Run it
 1. On GitHub: Code > Codespaces > Create codespace.
@@ -9,6 +9,12 @@ Status: stage 2 of 4 (domain controller, help desk, monitoring).
 4. When finished: `docker compose down`, then stop the codespace.
 
 Both use the lab admin password from `compose.yaml`. The passwords here are throwaway lab values. Do not reuse them anywhere.
+
+## New and departing employees
+After `bash test.sh` has set up the lab:
+
+- `bash onboard.sh bjones Ben Jones IT` creates the domain account, department group, help desk account and ticket.
+- `bash offboard.sh bjones` disables both accounts, removes the groups and opens a ticket.
 
 ## Roadmap
 1. Domain controller (Samba Active Directory, DNS, Kerberos)
