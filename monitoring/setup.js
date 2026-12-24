@@ -16,6 +16,8 @@ const latest = {};          // monitor id -> most recent status (1 = up)
 let monitors = {};
 
 socket.on("monitorList", (list) => (monitors = list));
+// Monitors added after login arrive one at a time under a different event
+socket.on("updateMonitorIntoList", (list) => Object.assign(monitors, list));
 socket.on("heartbeat", (beat) => (latest[beat.monitorID] = beat.status));
 socket.on("heartbeatList", (id, beats) => {
     if (beats.length) latest[id] = beats[beats.length - 1].status;
