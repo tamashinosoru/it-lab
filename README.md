@@ -1,13 +1,14 @@
 # IT Lab: a small company network that runs on demand
 
-Status: stage 1 of 4 (domain controller).
+Status: stage 2 of 4 (domain controller, help desk, monitoring).
 
 ## Run it
 1. On GitHub: Code > Codespaces > Create codespace.
 2. In the terminal: `bash test.sh`
-3. When finished: `docker compose down`, then stop the codespace.
+3. Open the **Ports** tab: 8080 is the help desk (user `glpi`), 3001 is monitoring (user `admin`). Keep both ports private.
+4. When finished: `docker compose down`, then stop the codespace.
 
-The passwords here are throwaway lab values. Do not reuse them anywhere.
+Both use the lab admin password from `compose.yaml`. The passwords here are throwaway lab values. Do not reuse them anywhere.
 
 ## Roadmap
 1. Domain controller (Samba Active Directory, DNS, Kerberos)
