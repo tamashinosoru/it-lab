@@ -16,8 +16,8 @@ services:
     image: mariadb:11.4
     environment:
       MARIADB_RANDOM_ROOT_PASSWORD: "yes"
-      MARIADB_DATABASE: fiem
-      MARIADB_USER: fiem
+      MARIADB_DATABASE: glpi
+      MARIADB_USER: glpi
       MARIADB_PASSWORD: lab-db-only
     volumes:
       - db_data:/var/lib/mysql
@@ -27,17 +27,17 @@ services:
       timeout: 5s
       retries: 30
 
-  fiem:   # help desk (runs GLPI)
+  glpi:   # help desk
     image: glpi/glpi:11.0.14
     environment:
       GLPI_DB_HOST: db
       GLPI_DB_PORT: 3306
-      GLPI_DB_NAME: fiem
-      GLPI_DB_USER: fiem
+      GLPI_DB_NAME: glpi
+      GLPI_DB_USER: glpi
       GLPI_DB_PASSWORD: lab-db-only
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Lab-Only-Passw0rd!}
     volumes:
-      - fiem_data:/var/glpi
+      - glpi_data:/var/glpi
       - ./helpdesk:/lab:ro
     depends_on:
       db:
@@ -58,6 +58,6 @@ services:
 
 volumes:
   db_data:
-  fiem_data:
+  glpi_data:
   kuma_data:
 # Web pages are bound to localhost: reach them through the codespace's private port forwarding.

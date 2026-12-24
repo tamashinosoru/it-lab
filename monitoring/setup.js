@@ -6,7 +6,7 @@ const { io } = createRequire("/app/package.json")("socket.io-client");
 const username = "admin";
 const password = process.env.ADMIN_PASSWORD;
 const wanted = [
-    { name: "Help desk (web)", type: "http", url: "http://fiem/" },
+    { name: "Help desk (web)", type: "http", url: "http://glpi/" },
     { name: "Domain controller (LDAP)", type: "port", hostname: "dc", port: 389 },
     { name: "Domain controller (Kerberos)", type: "port", hostname: "dc", port: 88 },
 ];
