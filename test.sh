@@ -3,7 +3,7 @@
 set -euo pipefail
 dc() { docker compose exec -T dc bash -c "$1"; }
 
-docker compose down -v
+docker compose down -v --remove-orphans
 docker compose up -d --build --wait
 
 echo "1. DNS finds the domain controller"
