@@ -23,7 +23,7 @@ socket.on("heartbeatList", (id, beats) => {
 
 const call = (event, ...args) =>
     new Promise((resolve, reject) =>
-        socket.timeout(15000).emit(event, ...args, (err, reply) => (err ? reject(new Error(`${event} timed out`)) : resolve(reply)))
+        socket.timeout(5000).emit(event, ...args, (err, reply) => (err ? reject(new Error(`${event} timed out`)) : resolve(reply)))
     );
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const check = (event, reply) => {
@@ -35,7 +35,17 @@ async function main() {
         socket.once("connect", resolve);
         socket.once("connect_error", reject);
     });
-    if (await call("needSetup")) check("setup", await call("setup", username, password));
+    // Kuma starts listening a moment after the connection opens and drops anything sent
+    // before that, so keep asking until it answers.
+    let needSetup;
+    for (let attempt = 1; needSetup === undefined; attempt++) {
+        try {
+            needSetup = await call("needSetup");
+        } catch (e) {
+            if (attempt === 6) throw e;
+        }
+    }
+    if (needSetup) check("setup", await call("setup", username, password));
     check("login", await call("login", { username, password, token: "" }));
     await sleep(2000);      // let the existing monitor list arrive
 
