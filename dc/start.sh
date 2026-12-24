@@ -7,7 +7,19 @@ if [ ! -f /var/lib/samba/private/sam.ldb ]; then
     --realm=LAB.INTERNAL --domain=LAB --server-role=dc \
     --dns-backend=SAMBA_INTERNAL --use-rfc2307 \
     --adminpass="$ADMIN_PASSWORD"
-  cp /var/lib/samba/private/krb5.conf /etc/krb5.conf
 fi
+
+# Point Kerberos tools straight at this server instead of asking DNS
+cat > /etc/krb5.conf <<'KRB'
+[libdefaults]
+  default_realm = LAB.INTERNAL
+  dns_lookup_kdc = false
+
+[realms]
+  LAB.INTERNAL = {
+    kdc = 127.0.0.1
+    admin_server = 127.0.0.1
+  }
+KRB
 
 exec samba --foreground --no-process-group
