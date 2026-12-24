@@ -1,0 +1,14 @@
+services:
+  dc:
+    build: ./dc
+    hostname: dc1
+    domainname: lab.internal
+    privileged: true   # Samba needs this to set Windows-style file permissions
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Lab-Only-Passw0rd!}
+    healthcheck:
+      test: ["CMD-SHELL", "smbclient //localhost/netlogon -U \"Administrator%$$ADMIN_PASSWORD\" -c ls"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+# No ports are published: the lab is reachable only from inside the codespace.
