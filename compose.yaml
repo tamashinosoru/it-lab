@@ -56,6 +56,14 @@ services:
     ports:
       - "127.0.0.1:3001:3001"
 
+  portal:   # home page showing what is running
+    image: python:3.12-alpine
+    command: python /portal/server.py
+    volumes:
+      - ./portal:/portal:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+
 volumes:
   db_data:
   glpi_data:

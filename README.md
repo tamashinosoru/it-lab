@@ -10,6 +10,9 @@ Status: stage 4 of 4 (adds troubleshooting practice and knowledge base).
 
 Both use the lab admin password from `compose.yaml`. The passwords here are throwaway lab values. Do not reuse them anywhere.
 
+## See it in action
+After `bash test.sh`, open port 8000 for the home page, then run `bash demo.sh` for a guided tour. [WALKTHROUGH.md](WALKTHROUGH.md) explains each part in plain English.
+
 ## New and departing employees
 After `bash test.sh` has set up the lab:
 
